@@ -353,23 +353,37 @@ class SettingsController extends WebzashAppController {
 				$final_schema = str_replace('%_PREFIX_%', $wz_newconfig['prefix'], $schema);
 			} else if ($this->request->data['Wzaccount']['db_datasource'] == 'Database/Postgres') {
 				$replace_prefix_schema_str = $wz_newconfig['prefix'];
+				// echo "replace_prefix_schema_str : ".$replace_prefix_schema_str;
+				// echo "<br><br>";
 				$tmp_schema = str_replace('%_PREFIX_%', $wz_newconfig['prefix'], $schema);
+				// echo "tmp_schema : ".$tmp_schema;
+				// echo "<br><br>";
 				if (isset($wz_newconfig['schema'])) {
+					// echo "wz_newconfig['schema'] : ".$wz_newconfig['schema'];
+					// echo "<br><br>";
 					$final_schema = str_replace('%_SCHEMA_%', $wz_newconfig['schema'] . '.', $tmp_schema);
+					// echo "final_schema IF : ".$final_schema;
+					// echo "<br><br>";
 				} else {
 					$final_schema = str_replace('%_SCHEMA_%', '', $tmp_schema);
+					// echo "final_schema Else : ".$final_schema;
+					// echo "<br><br>";
 				}
 			}
 
 			/* Add decimal places */
 			$ultimate_final_schema = str_replace('%_DECIMAL_%', $old_account_setting['Setting']['decimal_places'], $final_schema);
-			print_r($ultimate_final_schema);
-			die;
 
+			// echo "<pre>";
+			// print_r($ultimate_final_schema);
+			// die;
 			/* Create tables */
 			try {
 				$db->rawQuery($ultimate_final_schema);
 			} catch (Exception $e) {
+				// echo "<pre>";
+				// print_r($e);
+				// die;
 				$this->Session->setFlash(__d('webzash', 'Oh Snap ! Something went wrong while creating the database tables. Please check your settings and try again.'), 'danger');
 				return;
 			}

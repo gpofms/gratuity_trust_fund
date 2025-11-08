@@ -28,7 +28,7 @@
 /**** This file contains common functions used throughout the application ****/
 
 /* Application name and url */
-Configure::write('Webzash.AppName', "GMB TRUST");
+Configure::write('Webzash.AppName', "GRATUITY TRUST FUND");
 Configure::write('Webzash.AppVersion', "3.0");
 Configure::write('Webzash.AppDatabaseVersion', "6");
 Configure::write('Webzash.AppURL', "http://172.16.14.26/webzash");

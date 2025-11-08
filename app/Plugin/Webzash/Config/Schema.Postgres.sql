@@ -1,16 +1,16 @@
-DROP TABLE %_SCHEMA_%%_PREFIX_%groups CASCADE;
+DROP TABLE IF EXISTS %_SCHEMA_%%_PREFIX_%groups CASCADE;
 CREATE TABLE %_SCHEMA_%%_PREFIX_%groups (
 	"id" bigserial NOT NULL PRIMARY KEY,
 	"parent_id" bigint DEFAULT '0',
 	"name" varchar(255) NOT NULL,
 	"code" varchar(255) DEFAULT NULL,
 	"affects_gross" integer NOT NULL DEFAULT '0',
+	"group_order_id" integer,
 	UNIQUE(id),
-	UNIQUE(name),
-	UNIQUE(code)
+	UNIQUE(name)
 );
 
-DROP TABLE %_SCHEMA_%%_PREFIX_%ledgers CASCADE;
+DROP TABLE IF EXISTS %_SCHEMA_%%_PREFIX_%ledgers CASCADE;
 
 CREATE TABLE %_SCHEMA_%%_PREFIX_%ledgers (
 	"id" bigserial NOT NULL PRIMARY KEY,
@@ -22,12 +22,12 @@ CREATE TABLE %_SCHEMA_%%_PREFIX_%ledgers (
 	"type" integer NOT NULL DEFAULT '0',
 	"reconciliation" integer NOT NULL DEFAULT '0',
 	"notes" varchar(500) NOT NULL,
+	"ledger_order_id" integer,
 	UNIQUE("id"),
-	UNIQUE("name"),
-	UNIQUE("code")
+	UNIQUE("name")
 );
 
-DROP TABLE %_SCHEMA_%%_PREFIX_%entrytypes CASCADE;
+DROP TABLE IF EXISTS %_SCHEMA_%%_PREFIX_%entrytypes CASCADE;
 
 CREATE TABLE %_SCHEMA_%%_PREFIX_%entrytypes (
 	"id" bigserial NOT NULL PRIMARY KEY,
@@ -44,7 +44,7 @@ CREATE TABLE %_SCHEMA_%%_PREFIX_%entrytypes (
 	UNIQUE("label")
 );
 
-DROP TABLE %_SCHEMA_%%_PREFIX_%tags CASCADE;
+DROP TABLE IF EXISTS %_SCHEMA_%%_PREFIX_%tags CASCADE;
 
 CREATE TABLE %_SCHEMA_%%_PREFIX_%tags (
 	"id" bigserial NOT NULL PRIMARY KEY,
@@ -55,7 +55,7 @@ CREATE TABLE %_SCHEMA_%%_PREFIX_%tags (
 	UNIQUE("title")
 );
 
-DROP TABLE %_SCHEMA_%%_PREFIX_%entries CASCADE;
+DROP TABLE IF EXISTS %_SCHEMA_%%_PREFIX_%entries CASCADE;
 
 CREATE TABLE %_SCHEMA_%%_PREFIX_%entries (
 	"id" bigserial NOT NULL PRIMARY KEY,
@@ -69,7 +69,7 @@ CREATE TABLE %_SCHEMA_%%_PREFIX_%entries (
 	UNIQUE("id")
 );
 
-DROP TABLE %_SCHEMA_%%_PREFIX_%entryitems CASCADE;
+DROP TABLE IF EXISTS %_SCHEMA_%%_PREFIX_%entryitems CASCADE;
 
 CREATE TABLE %_SCHEMA_%%_PREFIX_%entryitems (
 	"id" bigserial NOT NULL PRIMARY KEY,
@@ -81,7 +81,7 @@ CREATE TABLE %_SCHEMA_%%_PREFIX_%entryitems (
 	UNIQUE("id")
 );
 
-DROP TABLE %_SCHEMA_%%_PREFIX_%settings CASCADE;
+DROP TABLE IF EXISTS %_SCHEMA_%%_PREFIX_%settings CASCADE;
 
 CREATE TABLE %_SCHEMA_%%_PREFIX_%settings (
 	"id" serial NOT NULL PRIMARY KEY,
@@ -118,7 +118,7 @@ CREATE TABLE %_SCHEMA_%%_PREFIX_%settings (
 	UNIQUE("id")
 );
 
-DROP TABLE %_SCHEMA_%%_PREFIX_%logs CASCADE;
+DROP TABLE IF EXISTS %_SCHEMA_%%_PREFIX_%logs CASCADE;
 
 CREATE TABLE %_SCHEMA_%%_PREFIX_%logs (
 	"id" bigserial NOT NULL PRIMARY KEY,

@@ -90,27 +90,27 @@ class PermissionComponent extends Component {
 			'view accounts chart',
 
 			'view entry',
-			'add entry',
-			'edit entry',
-			'delete entry',
-			'print entry',
-			'email entry',
+			// 'add entry',
+			// 'edit entry',
+			// 'delete entry',
+			// 'print entry',
+			// 'email entry',
 			'download entry',
 
 			'search',
 
-			'add ledger',
-			'edit ledger',
-			'delete ledger',
+			// 'add ledger',
+			// 'edit ledger',
+			// 'delete ledger',
 
-			'add group',
-			'edit group',
-			'delete group',
+			// 'add group',
+			// 'edit group',
+			// 'delete group',
 
 			'view tag',
-			'add tag',
-			'edit tag',
-			'delete tag',
+			// 'add tag',
+			// 'edit tag',
+			// 'delete tag',
 
 			'access reports',
 		);
